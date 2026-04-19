@@ -25,7 +25,21 @@ const initialProjects = [
 ];
 
 function App() {
-  const [projects, setProjects] = useState(initialProjects);
+  const [projects, setProjects] = useState(() => {
+    const saved = localStorage.getItem('constructorProjects');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return initialProjects;
+      }
+    }
+    return initialProjects;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('constructorProjects', JSON.stringify(projects));
+  }, [projects]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [infoDialogOpen, setInfoDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
