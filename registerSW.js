@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/FS-Exp-3/sw.js', { scope: '/FS-Exp-3/' })})}
