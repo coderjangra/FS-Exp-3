@@ -489,19 +489,3 @@ function App() {
 }
 
 export default App;
-severity={snackbar.severity} 
-          variant="filled"
-          sx={{ 
-            width: '100%', 
-            boxShadow: '0 8px 30px rgba(0,0,0,0.5)',
-            borderRadius: 2
-          }}
-        >
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
-    </ThemeProvider>
-  );
-}
-
-export default App;
